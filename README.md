@@ -217,7 +217,7 @@ Veja [SECURITY.md](./SECURITY.md) para detalhes do modelo de ameaças e reporte 
 
 `vibe-audit` catches production issues *after* your AI coding agent writes them.
 
-If you want to stop Cursor, Claude Code, and Codex from introducing these bugs in the first place — and migrate off Lemon Squeezy in an afternoon — check out the [**"Vibe-to-Prod" AI Coding Guardrails & Pre-Ship Audit Kit by SolveStack**](https://polar.sh/solvestack) ($39 Solo / $69 Team):
+If you want to stop Cursor, Claude Code, and Codex from introducing these bugs in the first place — and migrate off Lemon Squeezy in an afternoon — check out the [**"Vibe-to-Prod" AI Coding Guardrails & Pre-Ship Audit Kit by SolveStack**](https://otavioprado.gumroad.com/l/sibtzs) ($39 Solo / $69 Team):
 
 - **Battle-tested `CLAUDE.md`, `AGENTS.md`, and `.cursor/rules/production-guardrails.mdc`** templates for Next.js/TS, Python/FastAPI, and Supabase.
 - **Drop-in Git pre-commit & AI shell-safety hooks** that physically block `.env` commits, `DROP TABLE`, `git push --force`, and `rm -rf /`.
