@@ -1,0 +1,11 @@
+{
+  "name": "vibe-saas-clean",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "dependencies": {
+    "@polar-sh/sdk": "^0.32.0"
+  }
+}

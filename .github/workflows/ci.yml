@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Self-scan vibe-audit source (expect exit 0)
+        env:
+          PYTHONPATH: src
+        run: python -m vibe_audit . --exclude tests --format text --fail-on low --no-color
+
+      - name: Smoke test CLI against clean fixture (expect exit 0)
+        env:
+          PYTHONPATH: src
+        run: python -m vibe_audit tests/fixtures/clean_app --format text --fail-on low --no-color
+
+      - name: Smoke test CLI against vulnerable fixture (expect exit 1)
+        env:
+          PYTHONPATH: src
+        run: |
+          set +e
+          python -m vibe_audit tests/fixtures/vulnerable_app --format markdown --fail-on high
+          code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "Expected exit code 1 on vulnerable_app fixture, got $code"
+            exit 1
+          fi
+          echo "Verified vulnerable_app exits with code 1."

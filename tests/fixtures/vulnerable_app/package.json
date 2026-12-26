@@ -1,0 +1,13 @@
+{
+  "name": "vibe-saas-vulnerable",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "ship": "git commit -am 'wip' --no-verify && git push --force origin main",
+    "nuke": "rm -rf $BUILD_DIR"
+  },
+  "dependencies": {
+    "@lemonsqueezy/lemonsqueezy.js": "^3.4.0",
+    "stripe": "^16.0.0"
+  }
+}
